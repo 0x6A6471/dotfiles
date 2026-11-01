@@ -130,6 +130,7 @@ return {
 
 					hl.Whitespace = { fg = colors.line } -- #272727
 					hl.CursorLine = { bg = "#101010" }
+					hl.WinSeparator = { fg = "#101010", bg = "#000000" }
 				end,
 			})
 			vim.cmd("colorscheme koda")
@@ -141,6 +142,16 @@ return {
 			vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { undercurl = true, sp = "#d9ba73" })
 			vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { undercurl = true, sp = "#8ebeec" })
 			vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { undercurl = true, sp = "#8ebeec" })
+			local diagnostic_hl = {
+				Error = { fg = "#ff7676", bg = "#3a0000" },
+				Warn = { fg = "#d9ba73", bg = "#3d3417" },
+				Info = { fg = "#8ebeec", bg = "#1b2a3a" },
+				Hint = { fg = "#8ebeec", bg = "#1b2a3a" },
+			}
+			for severity, spec in pairs(diagnostic_hl) do
+				vim.api.nvim_set_hl(0, "DiagnosticLine" .. severity, { bg = spec.bg })
+				vim.api.nvim_set_hl(0, "DiagnosticVirtualText" .. severity, spec)
+			end
 		end,
 	},
 }

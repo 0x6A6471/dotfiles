@@ -9,6 +9,22 @@ return {
 	config = function()
 		local capabilities = require("blink.cmp").get_lsp_capabilities()
 		vim.lsp.document_color.enable(false)
+		vim.diagnostic.config({
+			signs = {
+				linehl = {
+					[vim.diagnostic.severity.ERROR] = "DiagnosticLineError",
+					[vim.diagnostic.severity.WARN] = "DiagnosticLineWarn",
+					[vim.diagnostic.severity.INFO] = "DiagnosticLineInfo",
+					[vim.diagnostic.severity.HINT] = "DiagnosticLineHint",
+				},
+			},
+			virtual_text = {
+				virt_text_pos = "eol_right_align",
+				spacing = 1,
+				prefix = "",
+				-- severity = { min = vim.diagnostic.severity.ERROR },
+			},
+		})
 
 		vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
 			pattern = "*.mlx",
