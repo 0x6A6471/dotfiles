@@ -76,81 +76,165 @@ return {
 	-- 		vim.api.nvim_set_hl(0, "String", { fg = leaf_color })
 	-- 	end,
 	-- },
+	-- {
+	-- 	"oskarnurm/koda.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		local function strip_all_bold()
+	-- 			local groups = vim.api.nvim_get_hl(0, {})
+	-- 			for name, def in pairs(groups) do
+	-- 				if def.bold then
+	-- 					def.bold = false
+	-- 					vim.api.nvim_set_hl(0, name, def)
+	-- 				end
+	-- 			end
+	-- 		end
+	-- 		require("koda").setup({
+	-- 			styles = {
+	-- 				functions = { bold = false },
+	-- 				keywords = {},
+	-- 				comments = { italic = true },
+	-- 				strings = {},
+	-- 				constants = {}, -- includes numbers, booleans
+	-- 			},
+	-- 			colors = {
+	-- 				bg = "#000000",
+	-- 				fg = "#b0b0b0",
+	-- 				dim = "#000000",
+	-- 				line = "#272727",
+	-- 				keyword = "#777777",
+	-- 				comment = "#50585d",
+	-- 				border = "#272727",
+	-- 				emphasis = "#ffffff",
+	-- 				-- func = "#ffffff",
+	-- 				func = "#96a6c8",
+	-- 				type = "#95a99f",
+	-- 				string = "#819B69",
+	-- 				const = "#d9ba73",
+	-- 				highlight = "#458ee6",
+	-- 				info = "#8ebeec",
+	-- 				success = "#86cd82",
+	-- 				warning = "#d9ba73",
+	-- 				danger = "#ff7676",
+	-- 				green = "#14ba19",
+	-- 				orange = "#f54d27",
+	-- 				red = "#701516",
+	-- 				pink = "#f2a4db",
+	-- 				cyan = "#5abfb5",
+	-- 			},
+	-- 			on_highlights = function(hl, colors)
+	-- 				for _, spec in pairs(hl) do
+	-- 					if type(spec) == "table" then
+	-- 						spec.bold = false
+	-- 					end
+	-- 				end
+	--
+	-- 				hl["@lsp.typemod.class.globalScope.c"] = { link = "Type" }
+	-- 				hl["@property.c"] = { fg = "#565f73" }
+	-- 				hl["@lsp.type.property.c"] = { fg = "#565f73" }
+	-- 				hl["@lsp.typemod.property.classScope.c"] = { fg = "#565f73" }
+	-- 				hl.Whitespace = { fg = colors.line } -- #272727
+	-- 				hl.CursorLine = { bg = "#101010" }
+	-- 				hl.WinSeparator = { fg = "#101010", bg = "#000000" }
+	-- 			end,
+	-- 		})
+	-- 		vim.cmd("colorscheme koda")
+	-- 		strip_all_bold()
+	-- 		vim.api.nvim_create_autocmd("ColorScheme", {
+	-- 			callback = strip_all_bold,
+	-- 		})
+	-- 		vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { undercurl = true, sp = "#ff7676" })
+	-- 		vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { undercurl = true, sp = "#d9ba73" })
+	-- 		vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { undercurl = true, sp = "#8ebeec" })
+	-- 		vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { undercurl = true, sp = "#8ebeec" })
+	-- 		local diagnostic_hl = {
+	-- 			Error = { fg = "#ff7676", bg = "#3a0000" },
+	-- 			Warn = { fg = "#d9ba73", bg = "#3d3417" },
+	-- 			Info = { fg = "#8ebeec", bg = "#1b2a3a" },
+	-- 			Hint = { fg = "#8ebeec", bg = "#1b2a3a" },
+	-- 		}
+	-- 		for severity, spec in pairs(diagnostic_hl) do
+	-- 			vim.api.nvim_set_hl(0, "DiagnosticLine" .. severity, { bg = spec.bg })
+	-- 			vim.api.nvim_set_hl(0, "DiagnosticVirtualText" .. severity, spec)
+	-- 		end
+	-- 	end,
+	-- },
 	{
-		"oskarnurm/koda.nvim",
+		"blazkowolf/gruber-darker.nvim",
 		lazy = false,
 		priority = 1000,
 		config = function()
-			local function strip_all_bold()
-				local groups = vim.api.nvim_get_hl(0, {})
-				for name, def in pairs(groups) do
-					if def.bold then
-						def.bold = false
-						vim.api.nvim_set_hl(0, name, def)
-					end
-				end
+			-- Preserve cursor settings.
+			local guicursor = vim.o.guicursor
+			local cursor_hl = {}
+			for _, group in ipairs({ "Cursor", "lCursor", "CursorIM", "TermCursor" }) do
+				cursor_hl[group] = vim.api.nvim_get_hl(0, {
+					name = group,
+					link = false,
+				})
 			end
-			require("koda").setup({
-				styles = {
-					functions = { bold = false },
-					keywords = {},
-					comments = { italic = true },
-					strings = {},
-					constants = {}, -- includes numbers, booleans
-				},
-				colors = {
-					bg = "#000000",
-					fg = "#b0b0b0",
-					dim = "#000000",
-					line = "#272727",
-					keyword = "#777777",
-					comment = "#50585d",
-					border = "#272727",
-					emphasis = "#ffffff",
-					func = "#ffffff",
-					string = "#819B69",
-					const = "#d9ba73",
-					highlight = "#458ee6",
-					info = "#8ebeec",
-					success = "#86cd82",
-					warning = "#d9ba73",
-					danger = "#ff7676",
-					green = "#14ba19",
-					orange = "#f54d27",
-					red = "#701516",
-					pink = "#f2a4db",
-					cyan = "#5abfb5",
-				},
-				on_highlights = function(hl, colors)
-					for _, spec in pairs(hl) do
-						if type(spec) == "table" then
-							spec.bold = false
-						end
-					end
 
-					hl.Whitespace = { fg = colors.line } -- #272727
-					hl.CursorLine = { bg = "#101010" }
-					hl.WinSeparator = { fg = "#101010", bg = "#000000" }
-				end,
+			require("gruber-darker").setup({
+				bold = false,
+				italic = {
+					strings = false,
+					comments = true,
+					folds = false,
+				},
 			})
-			vim.cmd("colorscheme koda")
-			strip_all_bold()
-			vim.api.nvim_create_autocmd("ColorScheme", {
-				callback = strip_all_bold,
+
+			-- Koda yellow and string green, with a black background.
+			local Color = require("gruber-darker.color")
+			local palette = require("gruber-darker.palette")
+			palette.yellow = Color.new(0xd9ba73)
+			palette.green = Color.new(0x819b69)
+			-- palette.brown = Color.new(0x50585d)
+			palette.brown = palette["bg+3"]
+			palette.bg = Color.new(0x000000)
+
+			vim.cmd.colorscheme("gruber-darker")
+			vim.cmd([[
+	hi Normal guibg=#000000 ctermbg=0
+	hi NormalNC guibg=#000000 ctermbg=0
+	hi NormalFloat guibg=#000000 ctermbg=0
+	hi FloatBorder guibg=#000000 ctermbg=0
+	hi LineNr guibg=#000000 ctermbg=0
+]])
+
+			-- Dim whitespace dots.
+			vim.api.nvim_set_hl(0, "Whitespace", {
+				fg = "#272727",
 			})
-			vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { undercurl = true, sp = "#ff7676" })
-			vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { undercurl = true, sp = "#d9ba73" })
-			vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { undercurl = true, sp = "#8ebeec" })
-			vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { undercurl = true, sp = "#8ebeec" })
-			local diagnostic_hl = {
-				Error = { fg = "#ff7676", bg = "#3a0000" },
-				Warn = { fg = "#d9ba73", bg = "#3d3417" },
-				Info = { fg = "#8ebeec", bg = "#1b2a3a" },
-				Hint = { fg = "#8ebeec", bg = "#1b2a3a" },
-			}
-			for severity, spec in pairs(diagnostic_hl) do
-				vim.api.nvim_set_hl(0, "DiagnosticLine" .. severity, { bg = spec.bg })
-				vim.api.nvim_set_hl(0, "DiagnosticVirtualText" .. severity, spec)
+
+			-- Full-width error background.
+			vim.api.nvim_set_hl(0, "DiagnosticLineError", {
+				bg = "#3a0000",
+			})
+
+			-- Matching error-message background.
+			vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", {
+				fg = "#ff7676",
+				bg = "#3a0000",
+			})
+
+			vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", {
+				undercurl = true,
+				sp = "#ff7676",
+			})
+
+			vim.diagnostic.config({
+				signs = {
+					linehl = {
+						[vim.diagnostic.severity.ERROR] = "DiagnosticLineError",
+					},
+				},
+			})
+
+			-- Restore cursor settings.
+			vim.o.guicursor = guicursor
+			for group, spec in pairs(cursor_hl) do
+				vim.api.nvim_set_hl(0, group, spec)
 			end
 		end,
 	},
