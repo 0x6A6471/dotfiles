@@ -236,6 +236,11 @@ return {
 			for group, spec in pairs(cursor_hl) do
 				vim.api.nvim_set_hl(0, group, spec)
 			end
+
+			-- Keep the kitty palette in sync with this colorscheme.
+			local kitty = require("0x6A6471.kitty")
+			kitty.setup()
+			kitty.generate()
 		end,
 	},
 }

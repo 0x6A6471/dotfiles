@@ -28,11 +28,13 @@
     "battery"
   ],
   "custom/workspace-listener": {
+    "cursor": false,
     "exec": "python3 /home/x6a6471/.config/waybar/workspace-listener.py",
     "format": "",
     "tooltip": false
   },
   "custom/workspace1": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 1 I 1",
     "return-type": "json",
     "signal": 8,
@@ -42,6 +44,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })' >/dev/null 2>&1"
   },
   "custom/workspace2": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 2 II 1",
     "return-type": "json",
     "signal": 8,
@@ -51,6 +54,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 2 })' >/dev/null 2>&1"
   },
   "custom/workspace3": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 3 III 1",
     "return-type": "json",
     "signal": 8,
@@ -60,6 +64,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 3 })' >/dev/null 2>&1"
   },
   "custom/workspace4": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 4 IV 1",
     "return-type": "json",
     "signal": 8,
@@ -69,6 +74,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })' >/dev/null 2>&1"
   },
   "custom/workspace5": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 5 V 1",
     "return-type": "json",
     "signal": 8,
@@ -78,6 +84,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 5 })' >/dev/null 2>&1"
   },
   "custom/workspace6": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 6 VI 0",
     "return-type": "json",
     "signal": 8,
@@ -87,6 +94,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 6 })' >/dev/null 2>&1"
   },
   "custom/workspace7": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 7 VII 0",
     "return-type": "json",
     "signal": 8,
@@ -96,6 +104,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 7 })' >/dev/null 2>&1"
   },
   "custom/workspace8": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 8 VIII 0",
     "return-type": "json",
     "signal": 8,
@@ -105,6 +114,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 8 })' >/dev/null 2>&1"
   },
   "custom/workspace9": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 9 IX 0",
     "return-type": "json",
     "signal": 8,
@@ -114,6 +124,7 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 9 })' >/dev/null 2>&1"
   },
   "custom/workspace10": {
+    "cursor": false,
     "exec": "sh /home/x6a6471/.config/waybar/workspace.sh 10 X 0",
     "return-type": "json",
     "signal": 8,
@@ -123,11 +134,13 @@
     "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 10 })' >/dev/null 2>&1"
   },
   "custom/arch": {
+    "cursor": false,
     "format": "󰣇",
     "tooltip-format": "Arch, btw"
   },
 
   "cpu": {
+    "cursor": false,
     "interval": 5,
     "format": "󰍛",
     "tooltip": true,
@@ -135,10 +148,12 @@
     "on-click": "kitty -e btop"
   },
   "clock": {
+    "cursor": false,
     "format": "{:%b %d, %Y %I:%M %p}",
     "tooltip": false
   },
   "network": {
+    "cursor": false,
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
     "format": "{icon}",
     "format-wifi": "{icon}",
@@ -152,6 +167,7 @@
     "on-click": "kitty --class waybar-impala --title impala -e impala"
   },
   "battery": {
+    "cursor": false,
     "format": "{capacity}% {icon}",
     "format-discharging": "{icon}",
     "format-charging": "{icon}",
@@ -170,6 +186,7 @@
     }
   },
   "bluetooth": {
+    "cursor": false,
     "format": "",
     "format-disabled": "󰂲",
     "format-off": "󰂲",
@@ -179,6 +196,7 @@
     "on-click": "kitty --class waybar-bluetui --title bluetui -e bluetui"
   },
   "pulseaudio": {
+    "cursor": false,
     "format": "{icon}",
     "on-click": "kitty --class waybar-wiremix --title wiremix -e wiremix",
     "tooltip-format": "Playing at {volume}%",
@@ -191,6 +209,7 @@
     }
   },
   "group/tray-expander": {
+    "cursor": false,
     "orientation": "inherit",
     "drawer": {
       "transition-duration": 600,
@@ -199,10 +218,12 @@
     "modules": ["custom/expand-icon", "tray"]
   },
   "custom/expand-icon": {
+    "cursor": false,
     "format": " ",
     "tooltip": false
   },
   "tray": {
+    "cursor": false,
     "icon-size": 12,
     "spacing": 12
   }
