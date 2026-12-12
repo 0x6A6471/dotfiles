@@ -73,9 +73,12 @@ return {
 
 		vim.lsp.config("clangd", {
 			capabilities = capabilities,
-			on_attach = on_attach,
+			on_attach = function(client, bufnr)
+				vim.diagnostic.config({ update_in_insert = true }, vim.lsp.diagnostic.get_namespace(client.id))
+				on_attach(client, bufnr)
+			end,
 			cmd = {
-				"clangd",
+				"/usr/bin/clangd",
 				"--query-driver=" .. vim.env.HOME .. "/.espressif/tools/xtensa-esp-elf/**/bin/xtensa-esp32s3-elf-gcc",
 			},
 		})
@@ -115,6 +118,19 @@ return {
 			root_dir = function()
 				return vim.fn.stdpath("config")
 			end,
+		})
+
+		vim.lsp.config("superhtml", {
+			handlers = {
+				["textDocument/publishDiagnostics"] = function(err, result, ctx)
+					if result then
+						result.diagnostics = vim.tbl_filter(function(diagnostic)
+							return diagnostic.code ~= "html_elements_cant_self_close"
+						end, result.diagnostics)
+					end
+					vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx)
+				end,
+			},
 		})
 
 		vim.lsp.config("ocamllsp", {
@@ -213,6 +229,7 @@ return {
 		vim.lsp.enable("elixirls")
 		vim.lsp.enable("lua_ls")
 		vim.lsp.enable("ocamllsp")
+		vim.lsp.enable("superhtml")
 		vim.lsp.enable("tailwindcss")
 		vim.lsp.enable("svelte")
 		-- vim.lsp.enable("ts_ls")
