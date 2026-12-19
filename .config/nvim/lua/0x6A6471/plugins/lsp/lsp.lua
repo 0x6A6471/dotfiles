@@ -170,6 +170,9 @@ return {
 			settings = {
 				tailwindCSS = {
 					colorDecorators = false,
+					experimental = {
+						classRegex = { [[\.className\s*=\s*["'`]([^"'`]*)]] },
+					},
 				},
 			},
 			-- Anchor the server to the workspace root so monorepos spawn a single

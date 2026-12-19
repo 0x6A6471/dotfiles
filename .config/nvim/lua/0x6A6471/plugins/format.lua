@@ -67,6 +67,9 @@ return {
 			local filename = vim.api.nvim_buf_get_name(bufnr)
 			local root = get_project_root(bufnr)
 			if find_local_bin_from_file(filename, "oxfmt") or has_oxfmt_config(filename) then
+				if vim.bo[bufnr].filetype == "typescript" then
+					return { "oxfmt", "tailwind_classname" }
+				end
 				return { "oxfmt" }
 			end
 			if file_exists(root .. "/biome.json") or file_exists(root .. "/biome.jsonc") then
