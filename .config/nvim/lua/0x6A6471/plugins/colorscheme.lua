@@ -160,87 +160,124 @@ return {
 	-- 		end
 	-- 	end,
 	-- },
+	-- 	{
+	-- 		"blazkowolf/gruber-darker.nvim",
+	-- 		lazy = false,
+	-- 		priority = 1000,
+	-- 		config = function()
+	-- 			-- Preserve cursor settings.
+	-- 			local guicursor = vim.o.guicursor
+	-- 			local cursor_hl = {}
+	-- 			for _, group in ipairs({ "Cursor", "lCursor", "CursorIM", "TermCursor" }) do
+	-- 				cursor_hl[group] = vim.api.nvim_get_hl(0, {
+	-- 					name = group,
+	-- 					link = false,
+	-- 				})
+	-- 			end
+	--
+	-- 			require("gruber-darker").setup({
+	-- 				bold = false,
+	-- 				italic = {
+	-- 					strings = false,
+	-- 					comments = true,
+	-- 					folds = false,
+	-- 				},
+	-- 			})
+	--
+	-- 			-- Koda yellow and string green, with a black background.
+	-- 			local Color = require("gruber-darker.color")
+	-- 			local palette = require("gruber-darker.palette")
+	-- 			palette.yellow = Color.new(0xd9ba73)
+	-- 			palette.green = Color.new(0x819b69)
+	-- 			-- palette.brown = Color.new(0x50585d)
+	-- 			palette.brown = palette["bg+3"]
+	-- 			palette.bg = Color.new(0x000000)
+	--
+	-- 			vim.cmd.colorscheme("gruber-darker")
+	-- 			vim.cmd([[
+	-- 	hi Normal guibg=#000000 ctermbg=0
+	-- 	hi NormalNC guibg=#000000 ctermbg=0
+	-- 	hi NormalFloat guibg=#000000 ctermbg=0
+	-- 	hi FloatBorder guibg=#000000 ctermbg=0
+	-- 	hi LineNr guibg=#000000 ctermbg=0
+	-- ]])
+	--
+	-- 			-- Dim whitespace dots.
+	-- 			vim.api.nvim_set_hl(0, "Whitespace", {
+	-- 				fg = "#272727",
+	-- 			})
+	--
+	-- 			-- Full-width error background.
+	-- 			vim.api.nvim_set_hl(0, "DiagnosticLineError", {
+	-- 				bg = "#3a0000",
+	-- 			})
+	--
+	-- 			-- Matching error-message background.
+	-- 			vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", {
+	-- 				fg = "#ff7676",
+	-- 				bg = "#3a0000",
+	-- 			})
+	--
+	-- 			vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", {
+	-- 				undercurl = true,
+	-- 				sp = "#ff7676",
+	-- 			})
+	--
+	-- 			vim.diagnostic.config({
+	-- 				signs = {
+	-- 					linehl = {
+	-- 						[vim.diagnostic.severity.ERROR] = "DiagnosticLineError",
+	-- 					},
+	-- 				},
+	-- 			})
+	--
+	-- 			-- Restore cursor settings.
+	-- 			vim.o.guicursor = guicursor
+	-- 			for group, spec in pairs(cursor_hl) do
+	-- 				vim.api.nvim_set_hl(0, group, spec)
+	-- 			end
+	--
+	-- 			-- Keep the kitty palette in sync with this colorscheme.
+	-- 			local kitty = require("0x6A6471.kitty")
+	-- 			kitty.setup()
+	-- 			kitty.generate()
+	-- 		end,
+	-- 	},
 	{
-		"blazkowolf/gruber-darker.nvim",
+		"kryptamine/gruber-darker-renaissance",
 		lazy = false,
 		priority = 1000,
 		config = function()
-			-- Preserve cursor settings.
-			local guicursor = vim.o.guicursor
-			local cursor_hl = {}
-			for _, group in ipairs({ "Cursor", "lCursor", "CursorIM", "TermCursor" }) do
-				cursor_hl[group] = vim.api.nvim_get_hl(0, {
-					name = group,
-					link = false,
-				})
+			-- Darken a "#rrggbb" color toward black by `factor` (0..1).
+			local function shade(hex, factor)
+				local r, g, b = tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16)
+				return string.format(
+					"#%02x%02x%02x",
+					math.floor(r * factor),
+					math.floor(g * factor),
+					math.floor(b * factor)
+				)
 			end
 
-			require("gruber-darker").setup({
+			require("gruber-darker-renaissance").setup({
 				bold = false,
 				italic = {
 					strings = false,
-					comments = true,
+					comments = false,
 					folds = false,
 				},
+				on_highlights = function(highlights, colors)
+					-- Tinted full-line background + matching virtual text per severity,
+					-- like the old gruber-darker setup.
+					for name, color in pairs(colors.diag) do
+						local level = name:sub(1, 1):upper() .. name:sub(2)
+						local bg = shade(color, 0.22)
+						highlights["DiagnosticLine" .. level] = { bg = bg }
+						highlights["DiagnosticVirtualText" .. level] = { fg = color, bg = bg }
+					end
+				end,
 			})
-
-			-- Koda yellow and string green, with a black background.
-			local Color = require("gruber-darker.color")
-			local palette = require("gruber-darker.palette")
-			palette.yellow = Color.new(0xd9ba73)
-			palette.green = Color.new(0x819b69)
-			-- palette.brown = Color.new(0x50585d)
-			palette.brown = palette["bg+3"]
-			palette.bg = Color.new(0x000000)
-
-			vim.cmd.colorscheme("gruber-darker")
-			vim.cmd([[
-	hi Normal guibg=#000000 ctermbg=0
-	hi NormalNC guibg=#000000 ctermbg=0
-	hi NormalFloat guibg=#000000 ctermbg=0
-	hi FloatBorder guibg=#000000 ctermbg=0
-	hi LineNr guibg=#000000 ctermbg=0
-]])
-
-			-- Dim whitespace dots.
-			vim.api.nvim_set_hl(0, "Whitespace", {
-				fg = "#272727",
-			})
-
-			-- Full-width error background.
-			vim.api.nvim_set_hl(0, "DiagnosticLineError", {
-				bg = "#3a0000",
-			})
-
-			-- Matching error-message background.
-			vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", {
-				fg = "#ff7676",
-				bg = "#3a0000",
-			})
-
-			vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", {
-				undercurl = true,
-				sp = "#ff7676",
-			})
-
-			vim.diagnostic.config({
-				signs = {
-					linehl = {
-						[vim.diagnostic.severity.ERROR] = "DiagnosticLineError",
-					},
-				},
-			})
-
-			-- Restore cursor settings.
-			vim.o.guicursor = guicursor
-			for group, spec in pairs(cursor_hl) do
-				vim.api.nvim_set_hl(0, group, spec)
-			end
-
-			-- Keep the kitty palette in sync with this colorscheme.
-			local kitty = require("0x6A6471.kitty")
-			kitty.setup()
-			kitty.generate()
+			vim.cmd.colorscheme("gruber-darker-renaissance")
 		end,
 	},
 }

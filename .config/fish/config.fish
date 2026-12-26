@@ -18,7 +18,16 @@ alias la='eza -a'
 alias lla='eza -la'
 alias lt='eza -T'
 
+# jq
+set -gx JQ_COLORS "38;2;110;106;100:38;2;239;212;91:38;2;239;212;91:38;2;150;162;156:38;2;138;197;104:38;2;140;140;140:38;2;140;140;140:38;2;235;235;230"
+
 # fzf
+set -gx FZF_DEFAULT_OPTS '
+--color=fg:#d2d2cc,bg:-1,hl:#efd45b,fg+:#ebebe6,bg+:#282828,hl+:#efd45b
+--color=info:#8c8c8c,prompt:#efd45b,pointer:#efd45b,marker:#8ac568
+--color=spinner:#9e95c7,header:#9fb2d6,border:#3a3a3a,label:#8c8c8c
+--color=gutter:-1,separator:#3a3a3a,scrollbar:#555555,query:#d2d2cc
+'
 function fcd
     cd (begin; find ~/git -maxdepth 2 -type d;  end | fzf)
     commandline -f repaint  # Force Fish to repaint the prompt after cd
@@ -77,7 +86,10 @@ function tfzf --description "Fuzzy pick a tmux session"
     commandline -f repaint
 end
 
-bind \ct tfzf
+# Pick a Herdr workspace from a standalone Fish prompt.
+if not set -q HERDR_ENV; and not set -q TMUX
+    bind \ct 'hfzf; commandline -f repaint'
+end
 
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
@@ -108,3 +120,6 @@ function idfd
     source "/home/x6a6471/.espressif/tools/deactivate_idf_v6.0.2.fish" >/dev/null
     set -e VIRTUAL_ENV_DISABLE_PROMPT
 end
+
+# colorscheme: gruber-darker-renaissance (~/.config/fish/themes/gruber-darker-renaissance.theme)
+fish_config theme choose gruber-darker-renaissance

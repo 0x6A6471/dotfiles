@@ -73,10 +73,7 @@ return {
 
 		vim.lsp.config("clangd", {
 			capabilities = capabilities,
-			on_attach = function(client, bufnr)
-				vim.diagnostic.config({ update_in_insert = true }, vim.lsp.diagnostic.get_namespace(client.id))
-				on_attach(client, bufnr)
-			end,
+			on_attach = on_attach,
 			cmd = {
 				"/usr/bin/clangd",
 				"--query-driver=" .. vim.env.HOME .. "/.espressif/tools/xtensa-esp-elf/**/bin/xtensa-esp32s3-elf-gcc",

@@ -119,9 +119,9 @@ text,
 image,
 .item-image,
 .icon {
-  -gtk-icon-size: 24px;
-  min-width: 24px;
-  min-height: 24px;
+  -gtk-icon-size: 20px;
+  min-width: 20px;
+  min-height: 20px;
 }
 
 /* Kill GTK blue selection */

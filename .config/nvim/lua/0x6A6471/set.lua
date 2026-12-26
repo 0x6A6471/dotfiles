@@ -1,6 +1,8 @@
 vim.opt.relativenumber = true
 vim.opt.number = true
 
+vim.opt.cmdheight = 0 -- hide the command line when not in use
+
 vim.opt.mouse = "a"
 
 vim.opt.tabstop = 2

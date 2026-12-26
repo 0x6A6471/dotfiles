@@ -254,6 +254,8 @@ hl.config({
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		focus_on_activate = true,
+		key_press_enables_dpms = true,
+		mouse_move_enables_dpms = true,
 	},
 })
 
@@ -291,7 +293,7 @@ hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("walker -m menus:system"))
 hl.bind(
 	mainMod .. " + SHIFT + S",
 	hl.dsp.exec_cmd(
-		'grim -g "$(slurp)" -t ppm - | satty --filename - --early-exit --actions-on-enter save-to-clipboard --copy-command wl-copy'
+		'geom=$(slurp) && grim -g "$geom" -t ppm - | satty --filename - --early-exit --actions-on-enter save-to-clipboard --copy-command wl-copy'
 	)
 )
 
